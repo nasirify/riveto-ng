@@ -1,7 +1,11 @@
 <main class="px-8">
 
   <h1 class="text-2xl peyda mb-4 mt-40 text-center">{{ FA.auth.otpTitle }}</h1>
-  <p class="mb-8 text-center">{{ FA.auth.otpSubtitle }}</p>
+  <p class="mb-8 text-center">
+    {{ FA.auth.otpSubtitle_before }}
+    <span class="font-bold">{{this.userState.user()?.phone}}</span>
+    {{ FA.auth.otpSubtitle_after }}
+  </p>
 
   <form (submit)="onSubmit($event)">
     <fieldset class="fieldset">
@@ -22,6 +26,9 @@
         class="w-full btn mt-2 btn-primary flex">
         @if(appState.loading()) {<svg lucideLoaderCircle class="animate-spin"></svg>}
         {{ FA.auth.verify}}
+      </button>
+      <button class="mt-2" (click)="this.changeNumberHandler()">
+        {{FA.auth.changeNumber}}
       </button>
     </fieldset>
   </form>

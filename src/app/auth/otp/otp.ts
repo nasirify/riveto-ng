@@ -1,5 +1,6 @@
 import { Locale } from "@/consts";
 import { AppStateService } from "@/core/state/app-state.service";
+import { UserStateService } from "@/core/state/user-state.service";
 import { Component, inject, signal } from "@angular/core";
 import { form, FormField, maxLength, minLength, pattern, required, submit } from "@angular/forms/signals";
 import { Router } from "@angular/router";
@@ -15,6 +16,7 @@ export class OtpFormComponent {
   readonly FA = inject(Locale)
   private readonly router = inject(Router);
   private readonly model = signal({ otp: '' });
+  protected readonly userState = inject(UserStateService);
   protected readonly appState = inject(AppStateService);
 
   protected readonly otpForm = form(this.model, schemaPath => {
@@ -23,6 +25,11 @@ export class OtpFormComponent {
     maxLength(schemaPath.otp, 4, { message: this.FA.auth.zod.otpDigits });
     pattern(schemaPath.otp, /^[0-9]+$/, { message: this.FA.auth.zod.onlyEnglishNumber });
   });
+
+  protected changeNumberHandler() {
+    this.userState.clearUser()
+    this.router.navigate(['/auth/login']);
+  }
 
   protected async onSubmit(event: Event): Promise<void> {
     event.preventDefault();
