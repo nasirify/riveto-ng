@@ -1,4 +1,4 @@
-FROM node:lts-alpine AS builder
+FROM docker.arvancloud.ir/node:lts-alpine AS builder
 
 WORKDIR /app
 
@@ -10,7 +10,7 @@ RUN --mount=type=cache,target=/root/.npm npm ci
 COPY . .
 RUN npm run build
 
-FROM node:lts-alpine
+FROM docker.arvancloud.ir/node:lts-alpine
 
 COPY --from=builder /app/dist/riveto-ng/ ./
 
