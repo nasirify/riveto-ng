@@ -1,0 +1,53 @@
+<main class="px-8">
+
+  <h1 class="text-2xl peyda mb-4 mt-40 text-center">
+    {{ FA.auth.registerTitle }}
+  </h1>
+
+  <p class="mb-8 text-center">
+    {{ FA.auth.registerSubtitle }}
+  </p>
+
+  <form (submit)="onSubmit($event)">
+    <fieldset class="fieldset">
+
+      <label for="firstName" class="label">
+        {{ FA.auth.firstName }}
+      </label>
+
+      <input id="firstName" type="text" [formField]="registerForm.firstName" autocomplete="given-name"
+        class="input w-full" placeholder="{{ FA.auth.firstNamePlaceholder }}" />
+
+      @if (registerForm.firstName().touched() && registerForm.firstName().invalid()) {
+      <div>
+        @for (error of registerForm.firstName().errors(); track error) {
+        <div>{{ error.message }}</div>
+        }
+      </div>
+      }
+
+      <label for="lastName" class="label mt-4">
+        {{ FA.auth.lastName }}
+      </label>
+
+      <input id="lastName" type="text" [formField]="registerForm.lastName" autocomplete="family-name"
+        class="input w-full" placeholder="{{ FA.auth.lastNamePlaceholder }}" />
+
+      @if (registerForm.lastName().touched() && registerForm.lastName().invalid()) {
+      <div>
+        @for (error of registerForm.lastName().errors(); track error) {
+        <div>{{ error.message }}</div>
+        }
+      </div>
+      }
+
+      <button type="submit" [disabled]="registerForm().invalid() || appState.loading()"
+        class="flex w-full btn mt-4 btn-primary">
+        @if(appState.loading()) {<svg lucideLoaderCircle class="animate-spin"></svg>}
+        {{ FA.auth.register }}
+      </button>
+
+    </fieldset>
+  </form>
+
+</main>

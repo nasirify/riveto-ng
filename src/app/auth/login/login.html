@@ -1,23 +1,29 @@
 <main class="px-8">
 
-  <h1 class="text-2xl peyda mb-4 mt-30 text-center">{{ FA.auth.title }}</h1>
+  <h1 class="text-2xl peyda mb-4 mt-40 text-center">{{ FA.auth.title }}</h1>
   <p class="mb-8 text-center">{{ FA.auth.subtitle }}</p>
 
-  <form (submit)="onSubmit($event)" class="space-y-4">
-    <label for="phone">{{ FA.auth.phoneLabel}}</label>
+  <form (submit)="onSubmit($event)">
+    <fieldset class="fieldset">
 
-    <input id="phone" type="tel" [formField]="loginForm.phone" autocomplete="tel" />
+      <label for="phone" class="label"> {{ FA.auth.phoneLabel}}</label>
 
-    @if (loginForm.phone().touched() && loginForm.phone().invalid()) {
-    <div>
-      @for (error of loginForm.phone().errors(); track error) {
-      <div>{{ error.message }}</div>
+      <input id="phone" type="tel" [formField]="loginForm.phone" autocomplete="tel" class="input w-full"
+        placeholder="{{ FA.auth.phonePlaceholder }}" />
+
+      @if (loginForm.phone().touched() && loginForm.phone().invalid()) {
+      <div>
+        @for (error of loginForm.phone().errors(); track error) {
+        <div>{{ error.message }}</div>
+        }
+      </div>
       }
-    </div>
-    }
-    <button type="submit" [disabled]="loginForm().invalid()" class="w-full">
-      {{ FA.auth.sendCode}}
-    </button>
+      <button type="submit" [disabled]="loginForm().invalid() || appState.loading()"
+        class="w-full btn mt-2 btn-primary flex">
+        @if(appState.loading()) {<svg lucideLoaderCircle class="animate-spin"></svg>}
+        {{ FA.auth.sendCode}}
+      </button>
+    </fieldset>
   </form>
 
 </main>

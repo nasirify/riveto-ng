@@ -1,0 +1,29 @@
+<main class="px-8">
+
+  <h1 class="text-2xl peyda mb-4 mt-40 text-center">{{ FA.auth.otpTitle }}</h1>
+  <p class="mb-8 text-center">{{ FA.auth.otpSubtitle }}</p>
+
+  <form (submit)="onSubmit($event)">
+    <fieldset class="fieldset">
+
+      <label for="otp" class="label"> {{ FA.auth.otpTitle}}</label>
+
+      <input id="otp" type="tel" [formField]="otpForm.otp" autocomplete="tel" class="input w-full"
+        placeholder="{{ FA.auth.otpPlaceholder }}" />
+
+      @if (otpForm.otp().touched() && otpForm.otp().invalid()) {
+      <div>
+        @for (error of otpForm.otp().errors(); track error) {
+        <div>{{ error.message }}</div>
+        }
+      </div>
+      }
+      <button type="submit" [disabled]="otpForm().invalid() || appState.loading()"
+        class="w-full btn mt-2 btn-primary flex">
+        @if(appState.loading()) {<svg lucideLoaderCircle class="animate-spin"></svg>}
+        {{ FA.auth.verify}}
+      </button>
+    </fieldset>
+  </form>
+
+</main>

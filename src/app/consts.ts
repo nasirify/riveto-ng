@@ -49,10 +49,23 @@ export const Persian = {
     firstName: "نام",
     lastName: "نام‌خانوادگی",
     changeNumber: "تغییر شماره",
+    registerTitle: "تکمیل ثبت نام",
+    registerSubtitle: "نام و نام‌خانوادگی خود را وارد کنید",
+    firstNamePlaceholder: "نام خود را وارد کنید",
+    lastNamePlaceholder: "نام خانوادگی خود را وارد کنید",
+    register: "تکمیل ثیت نام",
     zod: {
       phoneDigits: "شماره موبایل صحیح ۱۱ رقم دارد",
       otpDigits: "کد یکبار مصرف ۴ رقم دارد",
-      onlyEnglishNumber: "از اعداد انگلیسی استفاده کنید"
+      onlyEnglishNumber: "از اعداد انگلیسی استفاده کنید",
+
+      firstNameRequired: "نام الزامی است",
+      firstNameLength: "نام باید بین ۲ تا ۵۰ کاراکتر باشد",
+      firstNameInvalid: "نام فقط می‌تواند شامل حروف فارسی، انگلیسی، اعداد انگلیسی و فاصله باشد",
+
+      lastNameRequired: "نام خانوادگی الزامی است",
+      lastNameLength: "نام خانوادگی باید بین ۲ تا ۵۰ کاراکتر باشد",
+      lastNameInvalid: "نام خانوادگی فقط می‌تواند شامل حروف فارسی، انگلیسی، اعداد انگلیسی و فاصله باشد",
     }
   },
 
