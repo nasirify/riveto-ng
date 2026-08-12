@@ -1,0 +1,23 @@
+<main class="px-8">
+
+  <h1 class="text-2xl peyda mb-4 mt-30 text-center">{{ FA.auth.title }}</h1>
+  <p class="mb-8 text-center">{{ FA.auth.subtitle }}</p>
+
+  <form (submit)="onSubmit($event)" class="space-y-4">
+    <label for="phone">{{ FA.auth.phoneLabel}}</label>
+
+    <input id="phone" type="tel" [formField]="loginForm.phone" autocomplete="tel" />
+
+    @if (loginForm.phone().touched() && loginForm.phone().invalid()) {
+    <div>
+      @for (error of loginForm.phone().errors(); track error) {
+      <div>{{ error.message }}</div>
+      }
+    </div>
+    }
+    <button type="submit" [disabled]="loginForm().invalid()" class="w-full">
+      {{ FA.auth.sendCode}}
+    </button>
+  </form>
+
+</main>

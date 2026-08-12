@@ -1,0 +1,34 @@
+<div class="mx-auto flex min-h-dvh w-full max-w-110 flex-col bg-background md:my-0 md:min-h-dvh md:shadow-sm">
+  <!-- Header -->
+  <header class="flex items-center justify-between px-6 py-5" dir="rtl">
+    <a routerLink="/" class="font-heading text-lg font-semibold">
+      <img src="icons/horizental.png" alt="Riveto" class="h-12 w-auto" />
+    </a>
+
+    <button routerLink="auth/login" zSize="lg">
+      {{ FA.landing.cta }}
+    </button>
+  </header>
+
+  <!-- Main -->
+  <main class="flex flex-1 flex-col items-center justify-center gap-8 px-8 pb-24 text-center">
+    <p class="font-heading text-sm text-brand-foreground">
+      <span class="rounded-full bg-brand px-3 py-1">
+        {{ FA.landing.tagline }}
+      </span>
+    </p>
+
+    <h1 class="text-balance font-heading text-3xl leading-normal text-foreground peyda">
+      {{ FA.landing.headline }}
+    </h1>
+
+    <p class="max-w-xs text-pretty leading-relaxed text-muted-foreground">
+      {{ FA.landing.description }}
+    </p>
+
+    <button routerLink="auth/login" zSize="lg">
+      {{ FA.landing.cta }}
+    </button>
+
+  </main>
+</div>
