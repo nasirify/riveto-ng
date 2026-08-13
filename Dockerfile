@@ -12,6 +12,8 @@ RUN npm run build
 
 FROM docker.arvancloud.ir/node:lts-alpine
 
+RUN apk --no-cache add curl gettext
+
 COPY --from=builder /app/dist/riveto-ng/ ./
 
 CMD node server/server.mjs
