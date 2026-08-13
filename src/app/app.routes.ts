@@ -1,12 +1,14 @@
 import { Routes } from "@angular/router";
-import { LandingComponent } from "./landing/landing";
+import { HomeComponent } from "./site/home/home";
 import { AuthComponent } from "./auth/auth";
 import { AUTH_ROUTES } from "./auth/auth.routes";
+import { WORKSPACE_ROUTES } from "./workspace/workspace.routes";
+import { WorkspaceComponent } from "./workspace/workspace";
 
 export const routes: Routes = [
   {
     path: '',
-    component: LandingComponent
+    component: HomeComponent
   },
   {
     path: 'auth',
@@ -18,6 +20,18 @@ export const routes: Routes = [
         pathMatch: 'full',
       },
       ...AUTH_ROUTES,
+    ],
+  },
+  {
+    path: 'workspace',
+    component: WorkspaceComponent,
+    children: [
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full',
+      },
+      ...WORKSPACE_ROUTES,
     ],
   },
 ];

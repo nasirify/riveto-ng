@@ -41,7 +41,7 @@ export class RegisterFormComponent {
       await new Promise(resolve => setTimeout(resolve, 3000));
 
       console.log(submitted().value());
-      this.router.navigate(['/']);
+      this.router.navigate(['/workspace/dashboard']);
       this.appState.setLoading(false)
     });
   }

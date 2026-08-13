@@ -1,0 +1,44 @@
+<div class="mx-auto flex min-h-dvh w-full max-w-110 flex-col bg-background md:my-0 md:min-h-dvh md:shadow-sm">
+
+  <header class="flex items-center justify-between px-6 py-5" dir="rtl">
+    <a routerLink="/workspace" class="font-heading text-lg font-semibold">
+      <img src="icons/horizental.png" alt="Riveto" class="h-12 w-auto" />
+    </a>
+
+    <a routerLink="/">
+      <svg lucideLogOut></svg>
+    </a>
+  </header>
+
+  <main class="px-8">
+    <router-outlet />
+  </main>
+
+  <nav
+    class="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-6 rounded-full bg-white/50 px-5 py-2.5 backdrop-blur-md">
+    <a routerLink="/workspace/dashboard" routerLinkActive="text-black" [routerLinkActiveOptions]="{ exact: true }"
+      class="flex flex-col items-center gap-1 text-neutral-500 transition-colors">
+      <svg lucideHouse></svg>
+      <span class="text-[12px] leading-none mt-0.5"> {{FA.workspace.dashboard}} </span>
+    </a>
+
+    <a routerLink="/workspace/leads" routerLinkActive="text-black"
+      class="flex flex-col items-center gap-1 text-neutral-500 transition-colors">
+      <svg lucideUsers></svg>
+      <span class="text-[12px] leading-none mt-0.5"> {{FA.workspace.leads}} </span>
+    </a>
+
+    <a routerLink="/workspace/products" routerLinkActive="text-black"
+      class="flex flex-col items-center gap-1 text-neutral-500 transition-colors">
+      <svg lucideLayoutGrid></svg>
+      <span class="text-[12px] leading-none mt-0.5"> {{FA.workspace.products}} </span>
+    </a>
+
+    <a routerLink="/" routerLinkActive="text-black"
+      class="flex flex-col items-center gap-1 text-neutral-500 transition-colors">
+      <svg lucideUser></svg>
+      <span class="text-[12px] leading-none mt-0.5"> {{FA.workspace.myProfile}} </span>
+    </a>
+  </nav>
+
+</div>

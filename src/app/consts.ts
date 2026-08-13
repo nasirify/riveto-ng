@@ -70,6 +70,16 @@ export const Persian = {
     }
   },
 
+  workspace: {
+    dashboard: "داشبورد",
+    leads: "سرنخ‌‌ها",
+    totalLeadsCount: "کل سرنخ‌های شما",
+    products: "خدمات",
+    totalProductCounts: "کل خدمات فعال شما",
+    myProfile: "صفحه من"
+
+  },
+
   profile: {
     editProfile: "ویرایش پروفایل",
     addProduct: "افزودن محصول",
@@ -108,8 +118,8 @@ export const Persian = {
   },
 
   products: {
-    title: "محصول‌ها",
-    add: "افزودن محصول",
+    title: "محصولات شما",
+    add: "افزودن خدمت",
     empty: "هنوز محصولی نساخته‌ای",
     emptyHint: "اولین محصول یا خدمتت را اضافه کن",
     active: "فعال",
@@ -142,7 +152,7 @@ export const Persian = {
   },
 
   leads: {
-    title: "درخواست‌ها",
+    title: "سرنخ‌های فروش",
     empty: "هنوز درخواستی ثبت نشده",
     emptyHint: "صفحه‌ات را به‌اشتراک بگذار تا اولین درخواست برسد.",
     multiple: "چند درخواست",
@@ -165,14 +175,6 @@ export const Persian = {
     inProcess: "در حال پیگیری",
     success: "موفق",
     terminated: "پایان‌یافته",
-  },
-
-  nav: {
-    home: "خانه",
-    leads: "درخواست‌ها",
-    products: "محصول‌ها",
-    profile: "صفحه‌ی من",
-    logout: "خروج",
   },
 
 } as const

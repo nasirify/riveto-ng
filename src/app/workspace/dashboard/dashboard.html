@@ -1,0 +1,19 @@
+<h1 class="text-2xl peyda mt-2 mb-6 text-center">{{FA.workspace.dashboard}}</h1>
+
+<div class="stats shadow w-full">
+  <div class="stat">
+    <div class="stat-title">{{FA.workspace.leads}}</div>
+    <div class="stat-value">0</div>
+    <div class="stat-desc">{{FA.workspace.totalLeadsCount}}</div>
+  </div>
+  <div class="stat">
+    <div class="stat-title">{{FA.workspace.products}}</div>
+    <div class="stat-value">0</div>
+    <div class="stat-desc">{{FA.workspace.totalProductCounts}}</div>
+  </div>
+</div>
+
+<button class="mt-4 btn btn-block justify-start bg-white py-6" routerLink="/workspace/settings/profile">
+  <svg lucideSettings></svg>
+  {{FA.profile.editProfile}}
+</button>
