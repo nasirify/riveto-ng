@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "NODE_OPTIONS=--max-old-space-size=8192 ng build",
+    "build": "NODE_OPTIONS=--max-old-space-size=6144 ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr": "node dist/riveto-ng/server/server.mjs"
