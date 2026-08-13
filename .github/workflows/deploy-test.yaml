@@ -5,7 +5,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ng-runner
     container:
       image: docker.riveto.ir/runner:latest
       credentials:
